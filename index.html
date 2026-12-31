@@ -26,7 +26,7 @@ layout: null
 <td><a href="#{{ r.id }}" aria-label="Link to this row">#</a> <a href="{{ site.research | default: 'https://converge.fast' }}/research/results/#{{ r.id }}">{{ r.title | escape }}</a></td>
 <td>{{ r.scope }}</td><td>{{ r.review | escape }}</td><td>{% if r.peer_reviewed %}<a href="{{ r.peer_reviewed }}">Reviewed</a>{% else %}Pending{% endif %}</td>
 <td>{{ r.lean | default: '—' | escape }}</td>
-{% if digest %}<td><a href="proofs/{{ file }}{% if r.page %}#page={{ r.page }}{% endif %}">{{ r.reference | escape }}{% if r.page %} · {{ r.page }}{% endif %}</a></td>
+{% if digest %}<td><a href="{{ site.research | default: 'https://converge.fast' }}{{ r.source }}{% if r.page %}#page={{ r.page }}{% endif %}">{{ r.reference | escape }}{% if r.page %} · {{ r.page }}{% endif %}</a></td>
 <td><a class="hash" title="{{ digest }}" href="{% if site.local %}proofs/{{ file }}{% else %}https://github.com/{{ site.repository }}/blob/{{ site.github.build_revision | default: 'main' }}/proofs/{{ file }}{% endif %}">{{ digest | slice: 0, 12 }}</a></td>
 {% else %}<td><a href="{{ site.research | default: 'https://converge.fast' }}{{ r.source }}">Summary only</a></td><td>—</td>{% endif %}</tr>
 {% endfor %}

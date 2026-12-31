@@ -39,6 +39,8 @@ def main():
         check(re.fullmatch(r"[A-Za-z0-9_.-]+\.pdf", name), f"Invalid PDF name for {key}")
         check(row["page"] is None or (type(row["page"]) is int and row["page"] > 0),
               f"Invalid page for {key}")
+        check(re.fullmatch(r"/research/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)+[A-Za-z0-9_-][A-Za-z0-9_.-]*\.pdf", row["source"]),
+              f"Missing or invalid public PDF path for {key}")
         files.add(name)
     check(files == {p.name for p in PROOFS.iterdir()}, "Proof filenames differ from the index")
     hashes = {}
