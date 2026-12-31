@@ -4,7 +4,7 @@
 
 This index links Jarad Forristal’s proposed results to their public manuscripts. A row can represent a problem, a theorem, a consequence or a study. Several rows can refer to the same paper.
 
-**Scope** describes the argument under the stated hypotheses. **Internal review** records the author’s assessment with AI assistance. The peer review column links to independent review when available. The Lean column identifies precisely which component was formalized.
+**Scope** describes the argument under the stated hypotheses. **Internal review** records the author’s assessment with AI assistance. [Authorship and the role of AI](https://converge.fast/research/about/#authorship). The peer review column links to independent review when available. The Lean column identifies precisely which component was formalized.
 
 A reference opens the PDF on converge.fast at the cited page. The `source` field gives the public path to the same bytes as the copy in `proofs/`. The 12-character SHA-256 prefix links to the manuscript at the revision used to build the table. The full digests are in [the manifest](_data/checksums.json). A digest identifies a file and makes it possible to check that two copies match. It makes no claim about the mathematics.
 
