@@ -1,0 +1,4 @@
+title: Jarad Forristal · Proof tracker
+baseurl: /result-tracker
+repository: jaradfor/result-tracker
+exclude: [README.md, check.py, preview.cjs]
