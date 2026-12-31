@@ -8,8 +8,10 @@ const terms=rows.map(r=>norm(r.innerText+' '+r.id+' '+r.dataset.hash+' '+groups[
 function filter(){
  const q=norm(query.value).split(' ');
  rows.forEach((r,i)=>{
- const check=['',r.cells[4].textContent==='—',!r.cells[3].querySelector('a'),r.cells[2].textContent!==review.value];
- r.hidden=!!((section.value&&section.value!==r.dataset.group)||(scope.value&&scope.value!==r.cells[1].textContent)||check[review.selectedIndex]||!q.every(x=>terms[i].includes(x)));
+ const skipReview=review.selectedIndex===1?r.cells[4].textContent==='—':
+   review.selectedIndex===2?!r.cells[3].querySelector('a'):
+   review.selectedIndex>2&&r.cells[2].textContent!==review.value;
+ r.hidden=!!((section.value&&section.value!==r.dataset.group)||(scope.value&&scope.value!==r.cells[1].textContent)||skipReview||!q.every(x=>terms[i].includes(x)));
  });
  form.querySelector('output').value=rows.filter(r=>!r.hidden).length+' / '+rows.length;
 }
