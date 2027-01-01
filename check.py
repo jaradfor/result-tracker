@@ -31,6 +31,26 @@ def main():
         review = row["peer_reviewed"]
         check(review is False or (isinstance(review, str) and review.startswith("https://")),
               f"Peer review requires a public reference for {key}")
+        check(isinstance(row.get("lean"), str), f"Missing Lean notes for {key}")
+        if "lean_standard" in row:
+            check(isinstance(row["lean_standard"], str) and row["lean_standard"].strip(),
+                  f"Name the claim using only standard Lean axioms for {key}")
+        if "lean_before_cutoff" in row:
+            check(isinstance(row["lean_before_cutoff"], bool), f"Invalid cutoff flag for {key}")
+        if row.get("lean_standard") or row.get("lean_before_cutoff"):
+            check(row["lean"].strip(), f"Missing verification detail for {key}")
+        if "lean_detail" in row:
+            check(row["lean"].strip() and isinstance(row["lean_detail"], str) and row["lean_detail"].strip(),
+                  f"Missing Lean scope for {key}")
+        if "lean_declarations" in row:
+            names = row["lean_declarations"]
+            check(row.get("lean_detail") and isinstance(names, list) and names and
+                  all(isinstance(n, str) and n.strip() for n in names), f"Invalid Lean declarations for {key}")
+        if row.get("lean_standard"):
+            check(row.get("lean_declarations"), f"Missing standard-axiom declarations for {key}")
+        if "lean_evidence" in row:
+            check(row.get("lean_detail") and row["lean_evidence"] in {"zip", "deposit", "arithmetic"},
+                  f"Invalid Lean evidence for {key}")
         name = row["proof"]
         if not name:
             check(row["page"] is None and row["source"].startswith("/research/"),

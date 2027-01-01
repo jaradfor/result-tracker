@@ -12,8 +12,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Projective-space K-theory basis (Hatcher, 2017) and upper bound (Antieau–Williams, 2021)",
-    "lean_before_cutoff": true
+    "lean": "The general upper bound still uses Antieau–Williams (2021).",
+    "lean_before_cutoff": true,
+    "lean_standard": "Sharpness examples",
+    "lean_detail": "Lean constructs the sharpness examples for every positive period and dimension parameter. For arbitrary spaces the general bound uses Antieau–Williams (2021). A second proof, Sharp.Direct.spectral, derives that bound given four inputs about CW models, cohomology comparison, homology and the twisted spectral sequence. Those inputs remain assumptions.",
+    "lean_declarations": [
+      "Sharp.Direct.examples",
+      "Sharp.Direct.marked"
+    ]
   },
   {
     "id": "scholze-13-7",
@@ -28,7 +34,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Finite implication only"
+    "lean": "Cover obstruction under explicit comparison and descent hypotheses.",
+    "lean_detail": "For a marked family, Lean shows that a compatible ring law prevents the Čech augmentation from being invertible. The testwise version needs the comparison data on one test object, with compatible checks at every positive length. The geometric identification of that object and the covering criterion remain separate.",
+    "lean_declarations": [
+      "V4.Bridge.marked",
+      "V4.Bridge.testwise"
+    ]
   },
   {
     "id": "theta-summands",
@@ -43,7 +54,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Rank reduction and signed translates under geometric hypotheses"
+    "lean": "Degree and curve-or-surface alternative under geometric hypotheses.",
+    "lean_detail": "Given the ordered presentation, a degree lower bound and the comparison data, Lean derives the exact binomial degree and a curve summand or the exceptional case in dimension five. A second step returns the summands to their original order. Both deductions passed kernel replay. Constructing the geometric inputs remains open in this formalization.",
+    "lean_declarations": [
+      "ThetaNext.Ordered.disjunction",
+      "ThetaNext.thetaOrdered"
+    ]
   },
   {
     "id": "schottky",
@@ -58,7 +74,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Frame cancellations only. Moving sections still required."
+    "lean": "Recognition on a fixed base, given branch and integration data.",
+    "lean_detail": "On a fixed irreducible base, Lean proves the recognition equivalence on a nonempty open set under the stated comparison hypotheses. This leaves the construction and geometric interpretation of the uniform fourth-jet test open.",
+    "lean_declarations": [
+      "VTwo.Moving.recognition"
+    ]
   },
   {
     "id": "sutherland",
@@ -73,7 +93,15 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Unit identities, the Pell recurrence and finite congruences.",
+    "lean_detail": "The Chapter J checks cover the unit and eigenvalue identities under the given relations, a Pell recurrence and fixed-point congruences. The field construction and the comparison of integral representations still use the written proof.",
+    "lean_declarations": [
+      "Adeles.unit_mul",
+      "Adeles.eigenspace",
+      "Adeles.pell_step",
+      "Adeles.fixed"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "absolute-shtukas",
@@ -149,7 +177,13 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": "Affine classification checked. Geometric construction assumed."
+    "lean": "Affine code and projective embedding steps under geometric hypotheses.",
+    "lean_detail": "Lean checks the passage from an affine code to a diagram given the construction and comparison data. It also proves the finite product embedding step and applies it to the division cover assuming the factor embeddings and cover hypotheses. The full construction of the varieties and the comparison of their maps remain separate.",
+    "lean_declarations": [
+      "URT.Actual.conditionalDelta",
+      "URT.SegreChart.finite_products",
+      "URT.DivisionProduct.projective"
+    ]
   },
   {
     "id": "theory-XIV-compatible",
@@ -165,7 +199,11 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": "Joint choice under construction and descent hypotheses"
+    "lean": "Joint choice under construction and descent hypotheses",
+    "lean_detail": "Lean uses one assignment across the tests, with a fixed choice of twist and lift for each torsor. The comparison with arithmetic points depends on the stated descent data.",
+    "lean_declarations": [
+      "URT.Code.Table.shared"
+    ]
   },
   {
     "id": "theory-XIV-computation",
@@ -181,7 +219,8 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": "Graph lifting under geometric hypotheses. Program realization open."
+    "lean": "Graph lifting under geometric hypotheses. Program realization open.",
+    "lean_detail": "The check covers lifting a graph under the stated geometric hypotheses. Encoding programs and proving the equivalence between a solution and halting still require the written argument."
   },
   {
     "id": "theory-XIII",
@@ -197,7 +236,12 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": "Finite reconstruction and necessity checked. Realization conditional."
+    "lean": "Geometric realization remains conditional.",
+    "lean_standard": "Finite reconstruction and search",
+    "lean_detail": "For finite categories and finite state sets with exhaustive scans and decidable equality, Lean proves uniqueness and gives a sound and complete search for a constants table. Constructing the varieties in Theorem K requires additional geometric inputs.",
+    "lean_declarations": [
+      "URT.theoremC"
+    ]
   },
   {
     "id": "theory-XII",
@@ -228,7 +272,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "The separate count of 1,536 matches is outside this check.",
+    "lean_standard": "64 vs 32 matrix test",
+    "lean_detail": "For the two round trips modulo eight, Lean counts 64 and 32 solutions to T(v) = 6v and rules out an additive conjugacy. Swapping the two coordinates gives the convention used here. This is the same matrix check used in Volume IV. It does not count the 1,536 separate choices.",
+    "lean_declarations": [
+      "URTLean.F281BasisKernel.first_discrepancy_count",
+      "URTLean.F281BasisKernel.second_discrepancy_count",
+      "URTLean.F281BasisKernel.no_conjugacy"
+    ]
   },
   {
     "id": "theory-I",
@@ -243,7 +294,11 @@
     "scope": "Disputed bound",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Denominator and integral image calculation for the cone.",
+    "lean_detail": "Lean characterizes the integer ranks for which the truncated power series has an integral preimage. This addresses the cone calculation in §4. The projective fourfold construction and its three different indices require the geometric argument.",
+    "lean_declarations": [
+      "URTA.integral_image"
+    ]
   },
   {
     "id": "theory-II",
@@ -258,7 +313,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Abstract group construction for a given 3-cocycle.",
+    "lean_detail": "Lean constructs the abstract extension data from a finite group action, a finitely generated abelian group and a 3-cocycle. The projective realization and the polarization criterion require further work.",
+    "lean_declarations": [
+      "URTA.Reductive.every_cocycle"
+    ]
   },
   {
     "id": "theory-III",
@@ -273,7 +332,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Addition and composition from labelled graph data.",
+    "lean_detail": "Lean recovers addition and composition of maps through operations on their graphs once the coordinate axes are fixed. Recovering the axes from anonymous intersection data is a separate part of the reconstruction.",
+    "lean_declarations": [
+      "URTLean.RingReconstruction.graph_addition",
+      "URTLean.RingReconstruction.graph_composition"
+    ]
   },
   {
     "id": "theory-IV",
@@ -288,7 +352,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Matrix obstruction and conditional classification of first failures.",
+    "lean_detail": "The modulo-eight calculation from Volume 0 gives the 64 versus 32 obstruction for the proposed matrices. For split chains, Lean derives the finite antichain under finite-choice and finiteness hypotheses. The identification with the curves and the realization of all patterns still need the geometric proof.",
+    "lean_declarations": [
+      "URTLean.F281BasisKernel.no_conjugacy_any_sign",
+      "URTA.Chains.antichain"
+    ]
   },
   {
     "id": "theory-V",
@@ -303,7 +372,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Index divisibility under closure hypotheses on ranks.",
+    "lean_detail": "Given rank sets closed under the specified operations, Lean derives the divisibility law for multiples of a class. The proof works with the gcd of attainable ranks. It leaves the construction of the varieties and the exclusion of extra maps to the manuscript.",
+    "lean_declarations": [
+      "URTA.Ranks.actual"
+    ]
   },
   {
     "id": "theory-VI",
@@ -318,7 +391,11 @@
     "scope": "Conditional",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Finite kernel tests and pattern counts.",
+    "lean_detail": "Lean constructs the common signed array and proves the finite proportions for the independence patterns. Realizing the array arithmetically and passing to prime densities are separate steps. The motivic interpretation retains its Hodge hypothesis.",
+    "lean_declarations": [
+      "URTA.Anchors.all_data"
+    ]
   },
   {
     "id": "theory-VII",
@@ -408,8 +485,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Projective-space K-theory basis (Hatcher, 2017) and upper bound (Antieau–Williams, 2021)",
-    "lean_before_cutoff": true
+    "lean": "Lean checks all multiples of the generating class on the constructed spaces using only standard axioms.",
+    "lean_standard": "Degrees on the witness",
+    "lean_detail": "On the constructed cone and wedge, Lean gives the full set of positive degrees for each multiple of a class, including the least degree and the gcd. The upper bound on arbitrary spaces is a separate argument.",
+    "lean_declarations": [
+      "Sharp.Direct.family",
+      "Sharp.Direct.allOrders"
+    ]
   },
   {
     "id": "rank-differentials",
@@ -424,7 +506,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Survival of the proposed ranks under spectral sequence hypotheses.",
+    "lean_detail": "Given the specified bounds on the differential targets, Lean proves that the proposed rank survives each stage. Under the naturality and convergence assumptions it also lands in the group of virtual ranks. Showing that every smaller positive rank fails and computing each exact image still require the detection argument.",
+    "lean_declarations": [
+      "Sharp.UC.Edge.survives",
+      "Sharp.UD.survives"
+    ]
   },
   {
     "id": "fewest-cells",
@@ -439,7 +526,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "The sharp cell count in all dimensions remains separate.",
+    "lean_detail": "For a finite CW complex, Lean proves that if cells of dimension 1, 2 or 3 are absent, integral cohomology vanishes in that same degree. For example, a nonzero class in degree three forces a three-cell. The higher-dimensional torsion argument and the minimum total cell count are outside this check.",
+    "lean_declarations": [
+      "Sharp.PC.missing"
+    ],
+    "lean_standard": "Missing cells in degrees 1–3"
   },
   {
     "id": "brauer-groups",
@@ -454,7 +546,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Cyclic group case on the sharpness examples.",
+    "lean_detail": "The same cone and wedge calculation as in Theorem 1.1 supplies the degree formula simultaneously for all classes in the cyclic example. This check does not extend the construction to arbitrary finite abelian groups.",
+    "lean_declarations": [
+      "Sharp.Direct.family"
+    ]
   },
   {
     "id": "obstruction-labels",
@@ -469,7 +565,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "The simultaneous special unitary lifting claim remains separate.",
+    "lean_detail": "For a finite CW complex of dimension e and positive n, Lean proves that a degree-three class is killed by n exactly when it can be represented by labels modulo n on triple overlaps of a finite open cover with at most e + 1 sets through any point. Using a single such label to solve all the prescribed lifting problems requires further arguments.",
+    "lean_declarations": [
+      "Sharp.RD.labels",
+      "Sharp.RD.bounded_iff"
+    ],
+    "lean_standard": "Finite cover labels for a single class"
   },
   {
     "id": "gerbes",
@@ -484,7 +586,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Common bundle degree under four classical inputs.",
+    "lean_detail": "Given the CW, comparison, homology and spectral sequence inputs, Lean proves that every positive multiple of the bound occurs as a bundle degree for each eligible class killed by n. This supplies the common degree used for the character blocks. Assembling the blocks on a gerbe and proving the minimum regular rank remain separate.",
+    "lean_declarations": [
+      "Sharp.UD.common"
+    ]
   },
   {
     "id": "period-four",
@@ -499,8 +605,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Projective-space K-theory basis (Hatcher, 2017)",
-    "lean_before_cutoff": true
+    "lean": "The general upper bound still uses Antieau–Williams (2021).",
+    "lean_before_cutoff": true,
+    "lean_standard": "Degrees 128 and 16",
+    "lean_detail": "On the example, Lean proves that the least degree is 128 for odd multiples of the generator and 16 for twice the generator. Extending the degree-128 bound to arbitrary spaces uses Antieau–Williams (2021). The alternative calculation in Sharp.UD.all128 still takes four classical inputs.",
+    "lean_declarations": [
+      "Sharp.Direct.four",
+      "Sharp.Direct.allSigns"
+    ]
   },
   {
     "id": "degree-seven",
@@ -590,7 +702,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Product count given the filtered equations"
+    "lean": "Degree set equality given blocks and pair realizations.",
+    "lean_detail": "For a fixed family Lean identifies the attainable degrees with the proposed spectrum, assuming a block decomposition and geometric realizations by weighted pairs. The construction of those data remains open in the formal proof.",
+    "lean_declarations": [
+      "VTwo.Binom.spectrumFromPairs"
+    ]
   },
   {
     "id": "second-degree",
@@ -635,7 +751,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Genus 3 only. Sixth-jet interpolation with matched axes."
+    "lean": "Genus three only, with explicit geometric inputs.",
+    "lean_detail": "The plane quartic calculation checks sixth-order recovery under matching and specialization hypotheses. The fifth-order obstruction assumes the specified moving family. These checks leave the other genera open.",
+    "lean_declarations": [
+      "VTwo.QuarticBridge.recover_on_open",
+      "VTwo.Uniform.noFifth"
+    ]
   },
   {
     "id": "one-jet",
@@ -710,7 +831,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Polynomial rigidity in the Witt comparison.",
+    "lean_detail": "Lean proves that the polynomial in the layer comparison vanishes under the nilpotence and functional equation hypotheses of Lemma A.2.1. Deriving that equation from the Witt operations and comparing the divisor chains still require the written argument.",
+    "lean_declarations": [
+      "PrismWittRigidity.polynomial_rigidity"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "effective-return",
@@ -725,7 +851,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Graph recovery and extension of scalars under module hypotheses.",
+    "lean_detail": "Given a surjective incoming projection and compatibility with an injective linear map, Lean recovers a split graph and proves its behavior under extension of scalars (§36.1). The global geometric hypotheses of Theorem 38.1 remain outside this calculation.",
+    "lean_declarations": [
+      "PrismGraphDescent.recover_graph",
+      "PrismGraphDescent.baseChange_graph"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "minimal-comparison",
@@ -740,7 +872,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "The full geometric site remains open.",
+    "lean_standard": "Static framed model only",
+    "lean_detail": "In the static, globally framed first-wall model Lean constructs a proper admissible subfamily of every admissible family and proves that no minimal family exists. The transfer to all geometric test objects is still open.",
+    "lean_declarations": [
+      "LevelII.Concrete.FirstWall.Frames.strictly_smaller",
+      "LevelII.Concrete.FirstWall.Frames.no_minimal"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "smith-factors",
@@ -785,7 +924,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Conditional counts only"
+    "lean": "Geometric comparison still required.",
+    "lean_standard": "Coordinate counts of 25 and 5",
+    "lean_detail": "Lean counts 25 and 5 in the two explicit coordinate models. Interpreting these counts as the five-torsion of the curves requires the comparison with the geometric group law.",
+    "lean_declarations": [
+      "IIIIV.DualNumberCount.two_torsion_coordinate_counts"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "comparison-primes",
@@ -815,7 +960,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Order of the prime’s Kummer class and its vanishing after extension.",
+    "lean_detail": "Lean proves that the class of p in the p-adic multiplicative group modulo pᵐ-th powers has order pᵐ. It also checks the vanishing after adjoining the requisite root. The categorical obstruction still requires the comparison maps.",
+    "lean_declarations": [
+      "IIIIV.PadicKummer.p_has_exact_order",
+      "IIIIV.PadicKummer.p_class_trivial_in_adjoined_field"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "perfect-prisms",
@@ -890,7 +1041,13 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Finite shell counts and the minimum at the first crossing.",
+    "lean_detail": "The Lean companion to equation (8) counts residue classes in each shell and computes the minimum of the depth expression. The limiting process and the equivalence of the underlying categories rely on written proofs.",
+    "lean_declarations": [
+      "MetricTilting.residue_shell_card",
+      "MetricTilting.least_crossing_residue_shell_minimizes"
+    ],
+    "lean_evidence": "zip"
   },
   {
     "id": "wild-reduction",
@@ -950,7 +1107,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Fixed-sheet alternative under finite group hypotheses.",
+    "lean_detail": "Lean proves the alternative between a fixed sheet and a drop in the monodromy group under the stated inertia and support conditions. Applying this finite step to geometric descent still requires the reduction in the paper.",
+    "lean_declarations": [
+      "CurveFrattini.fixedSheetOrDrop"
+    ],
+    "lean_evidence": "deposit"
   },
   {
     "id": "two-transposes",
@@ -1055,7 +1217,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Gluing and uniqueness given compatible comparison maps.",
+    "lean_detail": "Given the four pieces, their overlaps and comparison data, Lean proves uniqueness of the induced map and recovery of the family. Constructing the geometric inputs and the full realization remains separate.",
+    "lean_declarations": [
+      "CIR.Assembly.Match.lift_unique",
+      "CIR.Assembly.recovered"
+    ]
   },
   {
     "id": "absolute-index",
@@ -1070,7 +1237,11 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Index one given the bounds and comparison data.",
+    "lean_detail": "For one nonempty parameter Lean combines the upper bound and failure at level zero to prove that the least index is one. It assumes the input bounds, the base-change comparison, the bottom-level identification and the path hypotheses.",
+    "lean_declarations": [
+      "CIR.Index.absolute_index_one"
+    ]
   },
   {
     "id": "quartics",
@@ -1160,7 +1331,8 @@
     "scope": "Partial",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Effective datum only"
+    "lean": "Effective datum only",
+    "lean_detail": "For the formalized effective datum, a single rational grading and one constant central correction work across the orbit. Comparing this datum with the classical period domain and the algebraic tower remains open."
   },
   {
     "id": "predecessors",
@@ -1175,7 +1347,12 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Two-coordinate obstruction in the Witt calculation.",
+    "lean_detail": "Lean proves that the two necessary integer equations for the proposed multiple of V(1) are incompatible. The passage to a full history and the geometric comparison of untilts are separate.",
+    "lean_declarations": [
+      "WittDio.obstruction"
+    ],
+    "lean_evidence": "arithmetic"
   },
   {
     "id": "projections",
@@ -1250,7 +1427,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": "Quartic calculation only"
+    "lean": "The all-primes and all-lengths claims remain separate.",
+    "lean_standard": "Three-entry halving at 2",
+    "lean_detail": "Lean characterizes which integer triples admit a Witt half by divisibility by 128, and classifies the powers of two represented on the quartic slice. This does not cover all primes or all vector lengths.",
+    "lean_declarations": [
+      "WittDio.lift3",
+      "WittDio.complete"
+    ],
+    "lean_evidence": "arithmetic"
   },
   {
     "id": "witt-precision",
@@ -1265,7 +1449,14 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "The general precision formula still requires the written proof.",
+    "lean_standard": "Weight-four doubling only",
+    "lean_detail": "For the weight-four doubling substitution, Lean verifies the integer matrix transformations, the Smith certificate and the count of 64 solutions modulo eight. Higher weights and the general sharp bound are separate.",
+    "lean_declarations": [
+      "LevelII.WittFour.smith_certificate",
+      "LevelII.WittFour.solution_count_mod_eight"
+    ],
+    "lean_evidence": "arithmetic"
   },
   {
     "id": "algebraization",
