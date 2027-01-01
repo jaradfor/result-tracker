@@ -7,16 +7,18 @@ layout: null
 <link rel="stylesheet" href="table.css"><script defer src="table.js"></script></head><body>
 <header><a href="{{ site.research | default: 'https://converge.fast' }}/research/results/">← Jarad Forristal · Results</a>
 <h1>Proof tracker</h1>
+<p><strong>While full validation is ongoing, we temporarily assume results established before December 31, 2024.</strong> A checked box means Lean verified the stated result under those assumptions. Text in the Lean column describes partial or conditional checks.</p>
 <p>These are proposed results. “Complete” means the author presents an argument for the stated claim, under its hypotheses. “Author &amp; AI verified” records the author’s internal assessment. Volumes XII–XIV await personal review. Independent human verification is pending.</p>
+<p><a href="?check=lean">Show Lean checks</a> · Updated 31 December 2026.</p>
 <details><summary>Evidence and versioning</summary>
 <p>Jarad Forristal develops the mathematics and contributes directly to the proofs. Codex chiefly helps check arguments, find counterexamples and construct examples that test the claims. <a href="https://converge.fast/research/about/#authorship">Read about authorship and review</a>.</p>
-<p>Partial results leave a stated comparison open or report preliminary progress. Lean entries describe only the formalized step. A dash means no check is listed. Volumes I and X flag a conflict with a published oriented bound in dimension eight.</p>
+<p>Partial results leave a stated comparison open or report preliminary progress. A dash means no check is listed. Volumes I and X flag a conflict with a published oriented bound in dimension eight.</p>
 <p>Open the reference for the cited PDF page. The SHA-256 prefix links to the manuscript in the repository at this build. The full digest appears on hover. Some references begin with the statement, with the proof later in the paper.</p></details>
 </header>
 <main><form hidden role="search"><input type="search" aria-label="Search results" placeholder="Problem, theorem, hash…">
 <select aria-label="Subject"><option value="">All sections</option></select>
 <select aria-label="Proof scope"><option value="">All scopes</option></select>
-<select aria-label="Review"><option value="">All checks</option><option>Lean component</option><option>Peer reviewed</option><option>Author &amp; AI verified</option><option>Author review pending</option></select>
+<select aria-label="Review"><option value="">All checks</option><option>Lean checks</option><option>Peer reviewed</option><option>Author &amp; AI verified</option><option>Author review pending</option></select>
 <button type="reset">Clear</button><output></output></form>
 <table><caption>{{ site.data.results | size }} entries · including related consequences and earlier studies</caption>
 <thead><tr><th>Problem or result</th><th>Scope</th><th>Internal review</th><th>Peer review</th><th>Lean</th><th>Reference</th><th>SHA-256</th></tr></thead>
@@ -26,7 +28,7 @@ layout: null
 <tr id="{{ r.id }}" data-group="{{ r.section }}" data-hash="{{ digest }}">
 <td><a href="#{{ r.id }}" aria-label="Link to this row">#</a> <a href="{{ site.research | default: 'https://converge.fast' }}/research/results/#{{ r.id }}">{{ r.title | escape }}</a></td>
 <td>{{ r.scope }}</td><td>{{ r.review | escape }}</td><td>{% if r.peer_reviewed %}<a href="{{ r.peer_reviewed }}">Reviewed</a>{% else %}Pending{% endif %}</td>
-<td>{{ r.lean | default: '—' | escape }}</td>
+<td>{% if r.lean_before_cutoff %}<input class="lean-check" type="checkbox" checked disabled aria-label="Verified in Lean under the temporary assumptions" title="{{ r.lean | escape }}">{% else %}{{ r.lean | default: '—' | escape }}{% endif %}</td>
 {% if digest %}<td><a href="{{ site.research | default: 'https://converge.fast' }}{{ r.source }}{% if r.page %}#page={{ r.page }}{% endif %}">{{ r.reference | escape }}{% if r.page %} · {{ r.page }}{% endif %}</a></td>
 <td><a class="hash" title="{{ digest }}" href="{% if site.local %}proofs/{{ file }}{% else %}https://github.com/{{ site.repository }}/blob/{{ site.github.build_revision | default: 'main' }}/proofs/{{ file }}{% endif %}">{{ digest | slice: 0, 12 }}</a></td>
 {% else %}<td><a href="{{ site.research | default: 'https://converge.fast' }}{{ r.source }}">Summary only</a></td><td>—</td>{% endif %}</tr>

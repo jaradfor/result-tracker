@@ -12,7 +12,8 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Projective-space K-theory basis (Hatcher, 2017) and upper bound (Antieau–Williams, 2021)",
+    "lean_before_cutoff": true
   },
   {
     "id": "scholze-13-7",
@@ -42,7 +43,7 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Rank reduction and signed translates under geometric hypotheses"
   },
   {
     "id": "schottky",
@@ -57,7 +58,7 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Frame cancellations only. Moving sections still required."
   },
   {
     "id": "sutherland",
@@ -148,7 +149,7 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Affine classification checked. Geometric construction assumed."
   },
   {
     "id": "theory-XIV-compatible",
@@ -164,7 +165,7 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Joint choice under construction and descent hypotheses"
   },
   {
     "id": "theory-XIV-computation",
@@ -180,7 +181,7 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Graph lifting under geometric hypotheses. Program realization open."
   },
   {
     "id": "theory-XIII",
@@ -196,7 +197,7 @@
     "scope": "Complete",
     "review": "Author review pending",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Finite reconstruction and necessity checked. Realization conditional."
   },
   {
     "id": "theory-XII",
@@ -407,7 +408,8 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Projective-space K-theory basis (Hatcher, 2017) and upper bound (Antieau–Williams, 2021)",
+    "lean_before_cutoff": true
   },
   {
     "id": "rank-differentials",
@@ -497,7 +499,8 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Projective-space K-theory basis (Hatcher, 2017)",
+    "lean_before_cutoff": true
   },
   {
     "id": "degree-seven",
@@ -587,7 +590,7 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Product count given the filtered equations"
   },
   {
     "id": "second-degree",
@@ -632,7 +635,7 @@
     "scope": "Complete",
     "review": "Author & AI verified",
     "peer_reviewed": false,
-    "lean": ""
+    "lean": "Genus 3 only. Sixth-jet interpolation with matched axes."
   },
   {
     "id": "one-jet",
